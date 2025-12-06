@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 160 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 10% 15%;
+
+    --primary: 160 63% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 20% 95%;
+    --secondary-foreground: 160 63% 25%;
+
+    --muted: 160 15% 96%;
+    --muted-foreground: 160 8% 45%;
+
+    --accent: 45 95% 55%;
+    --accent-foreground: 160 10% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 20% 90%;
+    --input: 160 20% 90%;
+    --ring: 160 63% 48%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 160 50% 25%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 160 63% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 50% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 160 50% 30%;
+    --sidebar-ring: 45 95% 55%;
+
+    --chart-1: 160 63% 48%;
+    --chart-2: 45 95% 55%;
+    --chart-3: 160 50% 35%;
+    --chart-4: 40 90% 60%;
+    --chart-5: 160 40% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(160 63% 48%), hsl(160 70% 60%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 95% 55%), hsl(45 100% 65%));
+    --shadow-soft: 0 2px 8px hsl(160 63% 48% / 0.1);
+    --shadow-medium: 0 4px 16px hsl(160 63% 48% / 0.15);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 160 20% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 160 20% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 160 20% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 160 63% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 25% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 160 25% 15%;
+    --muted-foreground: 160 10% 60%;
+
+    --accent: 45 95% 55%;
+    --accent-foreground: 160 20% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 25% 20%;
+    --input: 160 25% 20%;
+    --ring: 160 63% 48%;
+
+    --sidebar-background: 160 25% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 160 63% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 25% 18%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 160 25% 20%;
+    --sidebar-ring: 45 95% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-in {
+    animation: fadeInUp 0.4s ease-out;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .slide-in-from-bottom-2 {
+    animation: slideInFromBottom 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInFromBottom {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}

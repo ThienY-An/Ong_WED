@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Nguyễn Văn An",
+    "hives": 12,
+    "totalOutput": 456,
+    "avgOutput": 38,
+    "lastHarvest": "2024-06-15",
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "name": "Trần Thị Bình",
+    "hives": 8,
+    "totalOutput": 304,
+    "avgOutput": 38,
+    "lastHarvest": "2024-06-14",
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "name": "Lê Văn Cường",
+    "hives": 15,
+    "totalOutput": 570,
+    "avgOutput": 38,
+    "lastHarvest": "2024-06-16",
+    "status": "active"
+  },
+  {
+    "id": 4,
+    "name": "Phạm Thị Dung",
+    "hives": 6,
+    "totalOutput": 228,
+    "avgOutput": 38,
+    "lastHarvest": "2024-05-20",
+    "status": "inactive"
+  },
+  {
+    "id": 5,
+    "name": "Hoàng Văn Em",
+    "hives": 10,
+    "totalOutput": 380,
+    "avgOutput": 38,
+    "lastHarvest": "2024-06-15",
+    "status": "active"
+  },
+  {
+    "id": 6,
+    "name": "Võ Thị Phương",
+    "hives": 9,
+    "totalOutput": 342,
+    "avgOutput": 38,
+    "lastHarvest": "2024-06-13",
+    "status": "active"
+  },
+  {
+    "id": 7,
+    "name": "Đặng Văn Giang",
+    "hives": 11,
+    "totalOutput": 418,
+    "avgOutput": 38,
+    "lastHarvest": "2024-06-16",
+    "status": "active"
+  },
+  {
+    "id": 8,
+    "name": "Bùi Thị Hoa",
+    "hives": 7,
+    "totalOutput": 266,
+    "avgOutput": 38,
+    "lastHarvest": "2024-06-12",
+    "status": "active"
+  }
+]

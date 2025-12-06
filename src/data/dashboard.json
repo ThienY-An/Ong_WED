@@ -1,0 +1,16 @@
+{
+  "monthlyData": [
+    { "month": "T1", "owners": 45, "hives": 320, "output": 1200 },
+    { "month": "T2", "owners": 52, "hives": 365, "output": 1350 },
+    { "month": "T3", "owners": 58, "hives": 410, "output": 1520 },
+    { "month": "T4", "owners": 65, "hives": 455, "output": 1680 },
+    { "month": "T5", "owners": 71, "hives": 498, "output": 1850 },
+    { "month": "T6", "owners": 78, "hives": 542, "output": 2010 }
+  ],
+  "stats": {
+    "totalOwners": 78,
+    "activeHives": 542,
+    "totalOutput": 2010,
+    "activeWarnings": 3
+  }
+}

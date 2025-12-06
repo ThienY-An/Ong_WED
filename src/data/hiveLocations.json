@@ -1,0 +1,57 @@
+{
+  "1": {
+    "owner": "Nguyễn Văn An",
+    "hives": [
+      {
+        "id": 1,
+        "name": "Tổ A1",
+        "lat": 21.0285,
+        "lng": 105.8542,
+        "beeCount": 25000,
+        "lastInspection": "2024-06-15",
+        "status": "healthy"
+      },
+      {
+        "id": 2,
+        "name": "Tổ A2",
+        "lat": 21.0295,
+        "lng": 105.8552,
+        "beeCount": 23000,
+        "lastInspection": "2024-06-14",
+        "status": "healthy"
+      },
+      {
+        "id": 3,
+        "name": "Tổ A3",
+        "lat": 21.0275,
+        "lng": 105.8532,
+        "beeCount": 21000,
+        "lastInspection": "2024-06-13",
+        "status": "warning"
+      }
+    ]
+  },
+  "2": {
+    "owner": "Trần Thị Bình",
+    "hives": [
+      {
+        "id": 1,
+        "name": "Tổ B1",
+        "lat": 21.0300,
+        "lng": 105.8560,
+        "beeCount": 22000,
+        "lastInspection": "2024-06-16",
+        "status": "healthy"
+      },
+      {
+        "id": 2,
+        "name": "Tổ B2",
+        "lat": 21.0310,
+        "lng": 105.8570,
+        "beeCount": 24000,
+        "lastInspection": "2024-06-15",
+        "status": "healthy"
+      }
+    ]
+  }
+}

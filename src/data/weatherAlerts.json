@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "type": "Mưa Lớn",
+    "severity": "high",
+    "location": "Khu Vực Phía Bắc",
+    "lat": 21.0285,
+    "lng": 105.8542,
+    "date": "2024-06-18",
+    "description": "Dự báo có mưa to đến rất to"
+  },
+  {
+    "id": 2,
+    "type": "Gió Mạnh",
+    "severity": "medium",
+    "location": "Khu Vực Phía Đông",
+    "lat": 21.0305,
+    "lng": 105.8600,
+    "date": "2024-06-19",
+    "description": "Tốc độ gió lên đến 40km/h"
+  },
+  {
+    "id": 3,
+    "type": "Nhiệt Độ Thấp",
+    "severity": "low",
+    "location": "Vùng Núi",
+    "lat": 21.0250,
+    "lng": 105.8480,
+    "date": "2024-06-20",
+    "description": "Nhiệt độ giảm xuống còn 10°C"
+  }
+]
