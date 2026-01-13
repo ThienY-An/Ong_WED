@@ -1,18 +1,16 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Lock, Unlock, Edit, Mail, MapPin } from "lucide-react";
+import { Lock, Unlock, MapPin } from "lucide-react";
 import { FarmOwner } from "@/types";
 
 interface FarmOwnerCardProps {
   owner: FarmOwner;
   onToggleStatus: (id: number) => void;
-  onEdit: (id: number) => void;
-  onNotify: (id: number) => void;
   onViewLocations: (id: number) => void;
 }
 
-const FarmOwnerCard = ({ owner, onToggleStatus, onEdit, onNotify, onViewLocations }: FarmOwnerCardProps) => {
+const FarmOwnerCard = ({ owner, onToggleStatus, onViewLocations }: FarmOwnerCardProps) => {
   return (
     <Card className="transition-all hover:shadow-md">
       <CardHeader>
@@ -46,10 +44,6 @@ const FarmOwnerCard = ({ owner, onToggleStatus, onEdit, onNotify, onViewLocation
           </div>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <Button size="sm" variant="outline" onClick={() => onEdit(owner.id)}>
-            <Edit className="mr-2 h-4 w-4" />
-            Chỉnh Sửa
-          </Button>
           <Button
             size="sm"
             variant="outline"
@@ -67,13 +61,9 @@ const FarmOwnerCard = ({ owner, onToggleStatus, onEdit, onNotify, onViewLocation
               </>
             )}
           </Button>
-          <Button size="sm" variant="outline" onClick={() => onNotify(owner.id)}>
-            <Mail className="mr-2 h-4 w-4" />
-            Thông Báo
-          </Button>
           <Button size="sm" variant="outline" onClick={() => onViewLocations(owner.id)}>
             <MapPin className="mr-2 h-4 w-4" />
-            Vị Trí
+            Địa chỉ trại ong
           </Button>
         </div>
       </CardContent>

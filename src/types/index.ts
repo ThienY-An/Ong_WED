@@ -214,3 +214,38 @@ export interface PaymentUserWithDetails extends PaymentUser {
   email?: string | null;
   phone?: string | null;
 }
+
+export interface TransactionDetail {
+  id: number;
+  user_id: number;
+  username: string;
+  email: string;
+  order_id: string;
+  amount: number;
+  type: string;
+  bank_code: string | null;
+  response_code: string | null;
+  status: "pending" | "completed" | "success" | "failed";
+  created_at: string;
+}
+
+export interface TransactionDetailResponse {
+  status: boolean;
+  data: TransactionDetail;
+}
+
+export interface Transaction {
+  id: number;
+  order_id: string;
+  amount: number;
+  type: string;
+  bank_code: string | null;
+  status: "pending" | "completed" | "success" | "failed";
+  created_at: string;
+  username: string;
+}
+
+export interface TransactionsResponse {
+  status: boolean;
+  data: Transaction[];
+}

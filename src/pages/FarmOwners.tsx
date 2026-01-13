@@ -7,7 +7,6 @@ import { api } from "@/services/api";
 import { FarmOwner, UserAccount } from "@/types";
 import FarmOwnerCard from "@/components/farm-owners/FarmOwnerCard";
 import AddOwnerDialog from "@/components/farm-owners/AddOwnerDialog";
-import EditUserDialog from "@/components/farm-owners/EditUserDialog";
 import {
   Pagination,
   PaginationContent,
@@ -33,9 +32,6 @@ const FarmOwners = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalOwners, setTotalOwners] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
-  const [editingUserId, setEditingUserId] = useState<number | null>(null);
-  const [editingUserName, setEditingUserName] = useState("");
   const pageSize = 10;
 
   const normalizeUser = useCallback((user: UserAccount): FarmOwner => ({
@@ -89,32 +85,6 @@ const FarmOwners = () => {
       ));
       const message = error instanceof Error ? error.message : "Không thể cập nhật trạng thái";
       toast.error(message);
-    }
-  };
-
-  const handleEdit = (id: number) => {
-    const owner = owners.find(o => o.id === id);
-    if (owner) {
-      setEditingUserId(id);
-      setEditingUserName(owner.name);
-      setIsEditDialogOpen(true);
-    }
-  };
-
-  const handleSaveEdit = async (userId: number, fullName: string) => {
-    try {
-      await api.updateUser(userId, fullName);
-      
-      // Update local state
-      setOwners(owners.map(o => 
-        o.id === userId ? { ...o, name: fullName } : o
-      ));
-      
-      toast.success("Đã cập nhật tên người dùng thành công");
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Không thể cập nhật tên người dùng";
-      toast.error(message);
-      throw error;
     }
   };
 
@@ -215,13 +185,6 @@ const FarmOwners = () => {
           onRoleChange={(role) => setNewOwner({ ...newOwner, role })}
           onAdd={handleAddOwner}
         />
-        <EditUserDialog
-          open={isEditDialogOpen}
-          onOpenChange={setIsEditDialogOpen}
-          userId={editingUserId}
-          currentName={editingUserName}
-          onSave={handleSaveEdit}
-        />
       </div>
 
       <div className="relative">
@@ -247,8 +210,6 @@ const FarmOwners = () => {
             key={owner.id}
             owner={owner}
             onToggleStatus={toggleStatus}
-            onEdit={handleEdit}
-            onNotify={(id) => toast.success("Đã gửi thông báo!")}
             onViewLocations={(id) => navigate(`/hive-locations/${id}`)}
           />
         ))}

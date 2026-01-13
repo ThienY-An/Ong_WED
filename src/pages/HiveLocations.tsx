@@ -294,7 +294,7 @@ export default function HiveLocations() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Xem Bản Đồ</CardTitle>
+          <CardTitle>Xem địa chỉ trại ong</CardTitle>
         </CardHeader>
         <CardContent>
           <div ref={containerRef} className="w-full h-[440px] rounded-lg overflow-hidden border" />

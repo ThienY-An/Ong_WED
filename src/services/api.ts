@@ -3,7 +3,7 @@ import statisticsData from "@/data/statistics.json";
 import weatherAlertsData from "@/data/weatherAlerts.json";
 import dashboardData from "@/data/dashboard.json";
 import hiveLocationsData from "@/data/hiveLocations.json";
-import { FarmOwner, FarmerStatistic, WeatherAlert, HiveLocationData, MonthlyData, DashboardStats, UserAccount, BeekeepersProductionResponse, MonthlyProductionResponse, HiveHealthResponse, FarmStatsResponse, Post, PostsResponse, PostStatus, Comment, CommentsResponse, PaymentStatsResponse } from "@/types";
+import { FarmOwner, FarmerStatistic, WeatherAlert, HiveLocationData, MonthlyData, DashboardStats, UserAccount, BeekeepersProductionResponse, MonthlyProductionResponse, HiveHealthResponse, FarmStatsResponse, Post, PostsResponse, PostStatus, Comment, CommentsResponse, PaymentStatsResponse, TransactionDetailResponse, TransactionsResponse } from "@/types";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://beenotebemd01.up.railway.app/api";
 const ACCESS_TOKEN_KEY = "access_token";
@@ -205,7 +205,7 @@ export const api = {
 
   async updateUserStatus(id: number, isActive: boolean): Promise<void> {
     return request(`/users/${id}/status`, {
-      method: "PUT",
+      method: "PATCH",
       body: JSON.stringify({ is_active: isActive }),
     });
   },
@@ -342,6 +342,18 @@ export const api = {
   // Payment Stats APIs
   async getPaymentStats(): Promise<PaymentStatsResponse> {
     return request<PaymentStatsResponse>("/paymentStats/summary", {
+      method: "GET",
+    });
+  },
+
+  async getTransactionDetail(transactionId: number): Promise<TransactionDetailResponse> {
+    return request<TransactionDetailResponse>(`/paymentStats/transaction/${transactionId}`, {
+      method: "GET",
+    });
+  },
+
+  async getTransactions(): Promise<TransactionsResponse> {
+    return request<TransactionsResponse>("/paymentStats/transactions", {
       method: "GET",
     });
   },
